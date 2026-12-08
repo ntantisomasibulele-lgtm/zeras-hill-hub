@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zera's Hill Business Hub | Highbury, Mthatha</title>
+    <meta
+      name="description"
+      content="Zera's Hill Business Hub in Highbury, Mthatha. Eat, Wash, Connect, Unwind — Signature Gourmet Platters, Executive Car Wash, Luxury Scents & Social Events."
+    />
+    <meta property="og:title" content="Zera's Hill Business Hub | Digital Catalog" />
+    <meta
+      property="og:description"
+      content="Highbury | Eat | Car Wash | Events | Social — Order or book directly via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A1931" />
+
+    <!-- Google Fonts: Montserrat (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: {
+                DEFAULT: '#0A1931',
+                light: '#12264A',
+                dark: '#061021',
+              },
+              gold: {
+                DEFAULT: '#C9A227',
+                bright: '#D4AF37',
+                soft: '#E5C65C',
+                pale: '#FBF6E6',
+              },
+              canvas: '#F5F5F5',
+            },
+            fontFamily: {
+              heading: ['Montserrat', 'sans-serif'],
+              sans: ['Inter', 'sans-serif'],
+            },
+            boxShadow: {
+              card: '0 8px 28px -6px rgba(10, 25, 49, 0.08), 0 2px 10px -3px rgba(10, 25, 49, 0.04)',
+              'card-hover': '0 18px 36px -10px rgba(10, 25, 49, 0.14), 0 0 0 1px rgba(201, 162, 39, 0.45)',
+              gold: '0 8px 22px -4px rgba(201, 162, 39, 0.38)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f5f5f5;
+        color: #0a1931;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-heading {
+        font-family: 'Montserrat', sans-serif;
+      }
+
+      /* Hide scrollbar on horizontal category tabs */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Smooth card entrance animation */
+      @keyframes cardReveal {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .animate-card-in {
+        animation: cardReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      /* Floating WhatsApp gentle pulse ring */
+      @keyframes waPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.55;
+        }
+        70% {
+          transform: scale(1.38);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1.38);
+          opacity: 0;
+        }
+      }
+
+      .wa-pulse-ring {
+        animation: waPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      }
+
+      /* Sleek luxury fallback pattern for un-uploaded root images */
+      .luxury-fallback-bg {
+        background-color: #0a1931;
+        background-image:
+          radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.18) 0%, transparent 55%),
+          radial-gradient(circle at 15% 85%, rgba(201, 162, 39, 0.12) 0%, transparent 50%),
+          linear-gradient(135deg, #061021 0%, #0a1931 55%, #12264a 100%);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animate-card-in,
+        .wa-pulse-ring {
+          animation: none !important;
+        }
+        * {
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen bg-[#F5F5F5] text-[#0A1931] flex flex-col">
+    <!-- ========================================================= -->
+    <!-- STICKY TOP HEADER + SEARCH + CATEGORY TABS                -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 bg-[#0A1931] border-b border-[#C9A227]/30 shadow-md">
+      <div class="max-w-5xl mx-auto px-4">
+        <!-- Top Brand Bar -->
+        <div class="flex items-center justify-between gap-3 h-14">
+          <!-- Left: Gold Circular ZH Logo (./logo.png -> ./logo.jpg -> ZH monogram fallback) -->
+          <a
+            href="#top"
+            class="shrink-0 block rounded-full shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            aria-label="Zera's Hill Business Hub Home"
+          >
+            <img
+              id="brand-logo-img"
+              src="./logo.png"
+              alt="Zera's Hill Business Hub"
+              class="w-[44px] h-[44px] rounded-full object-cover border-[1.5px] border-[#D4AF37] block shrink-0 bg-[#061021]"
+              referrerpolicy="no-referrer"
+              onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg = '1'; this.src = './logo.jpg'; } else { this.style.display = 'none'; const fb = document.getElementById('brand-logo-fallback'); fb.classList.remove('hidden'); fb.classList.add('flex'); }"
+            />
+            <span
+              id="brand-logo-fallback"
+              class="hidden w-[44px] h-[44px] rounded-full border-[1.5px] border-[#D4AF37] bg-[#061021] items-center justify-center font-heading font-extrabold text-sm tracking-wider text-[#D4AF37] shrink-0"
+            >
+              ZH
+            </span>
+          </a>
+
+          <!-- Center: Brand Lockup -->
+          <div class="text-center min-w-0 flex-1">
+            <span class="block font-heading font-extrabold text-base sm:text-lg tracking-[0.14em] text-[#D4AF37] leading-tight truncate">
+              ZERA'S HILL
+            </span>
+            <span class="block text-[10px] sm:text-[11px] font-medium tracking-[0.26em] text-white/90 uppercase leading-tight mt-0.5">
+              BUSINESS HUB
+            </span>
+          </div>
+
+          <!-- Right: WhatsApp Icon Button -->
+          <a
+            id="header-wa-link"
+            href="https://wa.me/27774622219"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat on WhatsApp"
+            class="shrink-0 w-11 h-11 rounded-full bg-[#C9A227] hover:bg-[#D4AF37] text-[#0A1931] flex items-center justify-center shadow-sm transition-transform duration-150 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Search Bar + Category Tabs (Compact Luxury Control Strip) -->
+        <div class="pb-2.5 space-y-2">
+          <!-- Search Input -->
+          <div class="relative">
+            <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#0A1931]/55">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+            <input
+              id="catalog-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Search food, car wash, scents, events..."
+              aria-label="Search catalog items"
+              class="w-full h-10 pl-10 pr-14 rounded-xl bg-white text-[#0A1931] placeholder-[#0A1931]/50 text-sm font-medium border border-[#C9A227]/40 focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/30 transition-all"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden absolute inset-y-0 right-1.5 px-2.5 flex items-center text-xs font-semibold text-[#0A1931]/60 hover:text-[#0A1931]"
+            >
+              Clear
+            </button>
+          </div>
+
+          <!-- Horizontal Scrollable Category Tabs -->
+          <nav aria-label="Product categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+            <button
+              type="button"
+              data-category="All"
+              class="category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#C9A227] text-[#0A1931] shadow-sm"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-category="Grill & Café"
+              class="category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#12264A] text-white/90 border border-[#C9A227]/35 hover:border-[#D4AF37]"
+            >
+              Grill &amp; Café
+            </button>
+            <button
+              type="button"
+              data-category="Car Wash"
+              class="category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#12264A] text-white/90 border border-[#C9A227]/35 hover:border-[#D4AF37]"
+            >
+              Car Wash
+            </button>
+            <button
+              type="button"
+              data-category="Scents"
+              class="category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#12264A] text-white/90 border border-[#C9A227]/35 hover:border-[#D4AF37]"
+            >
+              Scents
+            </button>
+            <button
+              type="button"
+              data-category="Social Events"
+              class="category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#12264A] text-white/90 border border-[#C9A227]/35 hover:border-[#D4AF37]"
+            >
+              Social Events
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT                                              -->
+    <!-- ========================================================= -->
+    <main id="top" class="flex-1">
+      <!-- HERO SECTION -->
+      <section class="max-w-5xl mx-auto px-4 pt-5 pb-2">
+        <div class="relative rounded-3xl overflow-hidden border border-[#C9A227]/45 shadow-card bg-[#0A1931]">
+          <!-- Hero Image Layer with Navy Fallback -->
+          <div class="relative min-h-[340px] sm:min-h-[390px] flex items-end">
+            <img
+              id="hero-banner-img"
+              src="hero.jpg"
+              alt="Welcome to Zera's Hill Business Hub in Highbury, Mthatha"
+              class="absolute inset-0 w-full h-full object-cover"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; const hfb = document.getElementById('hero-fallback'); hfb.classList.remove('hidden'); hfb.classList.add('flex');"
+            />
+
+            <!-- Sleek Navy + Gold Fallback when hero.jpg is not uploaded yet -->
+            <div
+              id="hero-fallback"
+              class="hidden absolute inset-0 luxury-fallback-bg items-center justify-end p-6 sm:p-10"
+              aria-hidden="true"
+            >
+              <div class="hidden sm:flex flex-col items-center justify-center w-44 h-44 rounded-full border border-[#D4AF37]/35 bg-[#061021]/40 text-center p-4">
+                <span class="font-heading font-extrabold text-3xl tracking-widest text-[#D4AF37]">ZH</span>
+                <span class="text-[10px] tracking-[0.22em] text-white/75 uppercase mt-1">Zera's Hill</span>
+                <span class="text-[9px] text-[#E5C65C]/70 mt-1">Highbury Lounge</span>
+              </div>
+            </div>
+
+            <!-- Navy Gradient Scrim Overlay for High Contrast -->
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-[#0A1931] via-[#0A1931]/80 to-[#0A1931]/35"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Hero Copy & Primary Actions -->
+            <div class="relative z-10 w-full p-6 sm:p-10">
+              <div class="mb-3.5 inline-flex items-center">
+                <img
+                  id="hero-logo-img"
+                  src="./logo.png"
+                  alt="Zera's Hill Business Hub"
+                  class="w-[44px] h-[44px] rounded-full object-cover border-[1.5px] border-[#D4AF37] block shrink-0 bg-[#061021] shadow-sm"
+                  referrerpolicy="no-referrer"
+                  onerror="if (!this.dataset.triedJpg) { this.dataset.triedJpg = '1'; this.src = './logo.jpg'; } else { this.style.display = 'none'; const hfbLogo = document.getElementById('hero-logo-fallback'); hfbLogo.classList.remove('hidden'); hfbLogo.classList.add('flex'); }"
+                />
+                <span
+                  id="hero-logo-fallback"
+                  class="hidden w-[44px] h-[44px] rounded-full border-[1.5px] border-[#D4AF37] bg-[#061021] items-center justify-center font-heading font-extrabold text-sm tracking-wider text-[#D4AF37] shrink-0 shadow-sm"
+                >
+                  ZH
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium tracking-[0.14em] uppercase text-[#E5C65C] mb-2">
+                Highbury &middot; Eat &middot; Car Wash &middot; Events &middot; Social
+              </p>
+              <h1
+                class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight max-w-xl"
+                style="text-wrap: balance;"
+              >
+                Welcome to Zera's Hill
+              </h1>
+              <p class="mt-2.5 text-base sm:text-lg text-white/90 font-medium max-w-lg">
+                Eat. Wash. Connect. Unwind.
+              </p>
+
+              <!-- Two Gold Action Buttons -->
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  id="hero-view-menu-btn"
+                  class="whitespace-nowrap shrink-0 h-11 px-6 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#D4AF37] hover:brightness-105 text-[#0A1931] font-heading font-bold text-sm shadow-gold transition-all duration-150 active:scale-[0.98]"
+                >
+                  View Menu
+                </button>
+                <button
+                  type="button"
+                  id="hero-book-wash-btn"
+                  class="whitespace-nowrap shrink-0 h-11 px-6 rounded-xl bg-[#0A1931]/85 hover:bg-[#12264A] text-[#D4AF37] border border-[#D4AF37] font-heading font-bold text-sm transition-all duration-150 active:scale-[0.98]"
+                >
+                  Book Car Wash
+                </button>
+              </div>
+
+              <!-- Location & Experience Info Pills -->
+              <div class="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium text-white/95">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-[#C9A227]/35">
+                  <span aria-hidden="true">📍</span>
+                  <span>Highbury, Mthatha</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-[#C9A227]/35">
+                  <span aria-hidden="true">🕒</span>
+                  <span>Open Daily</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-[#C9A227]/35">
+                  <span aria-hidden="true">⭐</span>
+                  <span>Premium Experience</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOG HEADER & ACTIVE FILTER INDICATOR -->
+      <section id="catalog-section" class="max-w-5xl mx-auto px-4 pt-6 pb-16 scroll-mt-44 sm:scroll-mt-48">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+          <div>
+            <h2 id="catalog-heading" class="font-heading font-bold text-xl sm:text-2xl text-[#0A1931] tracking-tight">
+              Curated Experiences &amp; Menu
+            </h2>
+            <p id="catalog-subheading" class="text-xs sm:text-sm text-[#0A1931]/65 mt-0.5">
+              Tap any item to select Patio Table, Car Wash Lounge, or Collection via WhatsApp.
+            </p>
+          </div>
+          <span
+            id="catalog-count"
+            class="text-xs font-semibold text-[#0A1931]/70 tabular-nums"
+          >
+            7 Offerings
+          </span>
+        </div>
+
+        <!-- Product Catalog Grid -->
+        <div
+          id="catalog-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+        ></div>
+
+        <!-- Empty Search State -->
+        <div
+          id="empty-state"
+          class="hidden bg-white rounded-2xl border border-[#C9A227]/30 p-8 sm:p-12 text-center shadow-card"
+        >
+          <div class="mx-auto w-14 h-14 rounded-full bg-[#0A1931] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center mb-4 font-heading font-bold text-lg">
+            ZH
+          </div>
+          <h3 class="font-heading font-bold text-lg text-[#0A1931]">No matching items found</h3>
+          <p class="text-sm text-[#0A1931]/70 mt-1 max-w-sm mx-auto">
+            Try searching for platters, car wash, scents, or social events — or view all categories.
+          </p>
+          <button
+            type="button"
+            id="reset-filters-btn"
+            class="mt-5 h-11 px-6 rounded-xl bg-[#C9A227] hover:bg-[#D4AF37] text-[#0A1931] font-heading font-bold text-sm transition-colors"
+          >
+            Show All Offerings
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER SECTION (NAVY)                                     -->
+    <!-- ========================================================= -->
+    <footer class="bg-[#0A1931] text-white border-t border-[#C9A227]/35">
+      <div class="max-w-5xl mx-auto px-4 py-10 sm:py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          <!-- Brand & Location Details -->
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full border border-[#D4AF37] bg-[#061021] flex items-center justify-center font-heading font-extrabold text-xs text-[#D4AF37]">
+                ZH
+              </div>
+              <div>
+                <h2 class="font-heading font-bold text-lg text-[#D4AF37] leading-tight">
+                  Zera's Hill Business Hub
+                </h2>
+                <p class="text-xs text-white/70">Highbury &middot; Eat &middot; Car Wash &middot; Events &middot; Social</p>
+              </div>
+            </div>
+
+            <div class="pt-2 space-y-1.5 text-sm text-white/90">
+              <p>📍 Nqadu Rd, Highbury, Mthatha - Off Bypass Road</p>
+              <p>
+                📞 WhatsApp:
+                <a
+                  id="footer-wa-link"
+                  href="https://wa.me/27774622219"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#E5C65C] hover:underline font-medium tabular-nums"
+                >
+                  077-462-2219
+                </a>
+              </p>
+              <p>⏰ Open Daily</p>
+            </div>
+          </div>
+
+          <!-- Social Media Links (@ZerasHill) -->
+          <div class="md:text-right flex flex-col md:items-end justify-between">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#E5C65C] mb-3">
+              Connect With @ZerasHill
+            </p>
+            <div class="flex items-center gap-3">
+              <!-- Facebook -->
+              <a
+                href="https://facebook.com/ZerasHill"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Zera's Hill on Facebook"
+                class="w-11 h-11 rounded-full bg-[#12264A] border border-[#C9A227]/40 hover:border-[#D4AF37] hover:bg-[#C9A227] hover:text-[#0A1931] text-[#D4AF37] flex items-center justify-center transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                  />
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a
+                href="https://instagram.com/ZerasHill"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Zera's Hill on Instagram"
+                class="w-11 h-11 rounded-full bg-[#12264A] border border-[#C9A227]/40 hover:border-[#D4AF37] hover:bg-[#C9A227] hover:text-[#0A1931] text-[#D4AF37] flex items-center justify-center transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 2A3.75 3.75 0 004 7.75v8.5A3.75 3.75 0 007.75 20h8.5A3.75 3.75 0 0020 16.25v-8.5A3.75 3.75 0 0016.25 4h-8.5zm8.75 1.5a1 1 0 110 2 1 1 0 010-2zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"
+                  />
+                </svg>
+              </a>
+              <!-- TikTok -->
+              <a
+                href="https://tiktok.com/@ZerasHill"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Zera's Hill on TikTok"
+                class="w-11 h-11 rounded-full bg-[#12264A] border border-[#C9A227]/40 hover:border-[#D4AF37] hover:bg-[#C9A227] hover:text-[#0A1931] text-[#D4AF37] flex items-center justify-center transition-colors"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-white/10 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/65">
+          <span>Designed by CapsTech Studio 065 616 7588</span>
+          <span>&copy; 2026 Zera's Hill Business Hub</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING GOLD WHATSAPP ACTION BUTTON                      -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-40">
+      <span
+        class="wa-pulse-ring absolute inset-0 rounded-full bg-[#D4AF37] pointer-events-none"
+        aria-hidden="true"
+      ></span>
+      <a
+        id="floating-wa-link"
+        href="https://wa.me/27774622219"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Message Zera's Hill on WhatsApp"
+        class="relative w-14 h-14 rounded-full bg-gradient-to-br from-[#C9A227] to-[#D4AF37] text-[#0A1931] shadow-gold border-2 border-white/80 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0A1931]"
+      >
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WHATSAPP BOOKING / ORDER MODAL                            -->
+    <!-- ========================================================= -->
+    <div
+      id="order-modal"
+      class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0A1931]/70 backdrop-blur-sm p-0 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-product-title"
+    >
+      <div
+        id="order-modal-panel"
+        class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl border border-[#C9A227]/40 shadow-2xl overflow-hidden animate-card-in"
+      >
+        <!-- Mobile Drag Handle -->
+        <div class="sm:hidden pt-3 pb-1 flex justify-center">
+          <div class="w-10 h-1.5 rounded-full bg-[#0A1931]/20"></div>
+        </div>
+
+        <!-- Modal Header -->
+        <div class="px-6 pt-4 pb-4 bg-[#0A1931] text-white flex items-start justify-between gap-4 border-b border-[#C9A227]/35">
+          <div>
+            <span id="modal-product-category" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#E5C65C]">
+              Category
+            </span>
+            <h3 id="modal-product-title" class="font-heading font-bold text-lg text-white leading-snug mt-0.5">
+              Product Name
+            </h3>
+            <p id="modal-product-price" class="text-xs font-semibold text-[#D4AF37] mt-1 tabular-nums">
+              Price on Request
+            </p>
+          </div>
+          <button
+            type="button"
+            id="close-modal-btn"
+            aria-label="Close modal"
+            class="shrink-0 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-5">
+          <!-- Experience / Seating Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-[#0A1931]/75 mb-2.5">
+              Select Your Preference
+            </label>
+            <div id="location-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-location="Patio Table"
+                class="location-option-btn h-11 px-3 rounded-xl text-xs font-semibold border transition-all bg-[#0A1931] text-[#D4AF37] border-[#0A1931]"
+              >
+                Patio Table
+              </button>
+              <button
+                type="button"
+                data-location="Car Wash Lounge"
+                class="location-option-btn h-11 px-3 rounded-xl text-xs font-semibold border transition-all bg-white text-[#0A1931] border-[#0A1931]/20 hover:border-[#C9A227]"
+              >
+                Car Wash Lounge
+              </button>
+              <button
+                type="button"
+                data-location="Collection"
+                class="location-option-btn h-11 px-3 rounded-xl text-xs font-semibold border transition-all bg-white text-[#0A1931] border-[#0A1931]/20 hover:border-[#C9A227]"
+              >
+                Collection
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Note -->
+          <div>
+            <label for="order-note-input" class="block text-xs font-bold uppercase tracking-wider text-[#0A1931]/75 mb-1.5">
+              Optional Note (Time, Vehicle, or Guests)
+            </label>
+            <input
+              id="order-note-input"
+              type="text"
+              placeholder="e.g. Arriving at 13:30, 2 guests"
+              class="w-full h-11 px-3.5 rounded-xl bg-[#F5F5F5] text-[#0A1931] placeholder-[#0A1931]/45 text-sm border border-[#0A1931]/15 focus:outline-none focus:border-[#C9A227] focus:bg-white transition-all"
+            />
+          </div>
+
+          <!-- Message Preview -->
+          <div class="rounded-xl bg-[#F5F5F5] border border-[#0A1931]/10 p-3.5">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#0A1931]/55 mb-1">
+              WhatsApp Message Preview
+            </span>
+            <p id="modal-wa-preview" class="text-xs text-[#0A1931] leading-relaxed break-words"></p>
+          </div>
+
+          <!-- Confirm & Open WhatsApp CTA -->
+          <a
+            id="modal-wa-confirm-link"
+            href="https://wa.me/27774622219"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full h-12 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#D4AF37] hover:brightness-105 text-[#0A1931] font-heading font-bold text-sm shadow-gold flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"
+              />
+            </svg>
+            <span id="modal-confirm-label">Continue to WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION CONFIGURATION & INTERACTIVE LOGIC             -->
+    <!-- ========================================================= -->
+    <script>
+      // =========================================================
+      // EDIT PRICES & IMAGES HERE
+      // =========================================================
+      const CATALOG_CONFIG = {
+        whatsappNumber: '27774622219', // International format without '+'
+        displayPhone: '077-462-2219',
+        logoImage: './logo.png',
+        heroImage: 'hero.jpg',
+        servicePreferences: ['Patio Table', 'Car Wash Lounge', 'Collection'],
+        products: [
+          {
+            id: 'gourmet-platters',
+            category: 'Grill & Café',
+            title: 'Signature Gourmet Platters',
+            description:
+              'Flame-grilled, seasoned to perfection. Served with sides. Perfect for sharing with friends and family.',
+            tag: 'Wash & Dine - Patio / Car Wash Lounge',
+            price: 'Price on Request',
+            buttonLabel: 'Order on WhatsApp',
+            image: 'platter-1.jpg',
+          },
+          {
+            id: 'grill-specials',
+            category: 'Grill & Café',
+            title: 'Grill & Café Specials',
+            description:
+              "Daily grilled favourites, fresh from the grill. Ask about today's special.",
+            tag: 'Grill & Café',
+            price: 'Price on Request',
+            buttonLabel: 'Order on WhatsApp',
+            image: 'platter-2.jpg',
+          },
+          {
+            id: 'executive-carwash',
+            category: 'Car Wash',
+            title: 'Executive Car Wash Service',
+            description:
+              'Exterior wash, interior vacuum, tyre shine, and polish. Relax at the patio while we take care of your car.',
+            tag: 'Executive Service',
+            price: 'Price on Request',
+            buttonLabel: 'Book on WhatsApp',
+            image: 'carwash-1.jpg',
+          },
+          {
+            id: 'wash-and-dine',
+            category: 'Car Wash',
+            title: 'Wash & Dine Combo',
+            description:
+              "Get your car washed while you enjoy a platter at the patio. The ultimate Zera's Hill experience.",
+            tag: 'Best Seller',
+            price: 'Price on Request',
+            buttonLabel: 'Book on WhatsApp',
+            image: 'carwash-2.jpg',
+          },
+          {
+            id: 'luxury-scents',
+            category: 'Scents',
+            title: 'Luxury Scents Collection',
+            description:
+              'Premium scents and fragrances. Long-lasting, elegant, unforgettable. Ask for available scents.',
+            tag: 'Scents',
+            price: 'Price on Request',
+            buttonLabel: 'Order on WhatsApp',
+            image: 'scents-1.jpg',
+          },
+          {
+            id: 'social-noon',
+            category: 'Social Events',
+            title: 'The Social Noon',
+            description:
+              'Connect | Network | Unwind. Music, food, community. Peace, Love, Laughter, Community.',
+            tag: 'Signature Event',
+            price: 'Ticket Info on Request',
+            buttonLabel: 'Book on WhatsApp',
+            image: 'event-1.jpg',
+          },
+          {
+            id: 'venue-hire',
+            category: 'Social Events',
+            title: 'Venue Hire & Private Events',
+            description:
+              "Book Zera's Hill for birthdays, launches, business networking, and private celebrations.",
+            tag: 'Venue Hire',
+            price: 'Enquire',
+            buttonLabel: 'Enquire on WhatsApp',
+            image: 'hero.jpg',
+          },
+        ],
+      };
+
+      // =========================================================
+      // STATE & DOM REFERENCES
+      // =========================================================
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let selectedProduct = null;
+      let selectedLocation = CATALOG_CONFIG.servicePreferences[0];
+
+      const catalogGrid = document.getElementById('catalog-grid');
+      const emptyState = document.getElementById('empty-state');
+      const catalogCount = document.getElementById('catalog-count');
+      const catalogHeading = document.getElementById('catalog-heading');
+      const searchInput = document.getElementById('catalog-search');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const categoryTabs = document.querySelectorAll('.category-tab');
+
+      // Modal elements
+      const orderModal = document.getElementById('order-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const modalCategory = document.getElementById('modal-product-category');
+      const modalTitle = document.getElementById('modal-product-title');
+      const modalPrice = document.getElementById('modal-product-price');
+      const orderNoteInput = document.getElementById('order-note-input');
+      const modalWaPreview = document.getElementById('modal-wa-preview');
+      const modalWaConfirmLink = document.getElementById('modal-wa-confirm-link');
+      const modalConfirmLabel = document.getElementById('modal-confirm-label');
+      const locationOptionBtns = document.querySelectorAll('.location-option-btn');
+
+      // Sync config links & root image paths
+      function initConfigBindings() {
+        const baseWaUrl = `https://wa.me/${CATALOG_CONFIG.whatsappNumber}`;
+        document.getElementById('header-wa-link').href = baseWaUrl;
+        document.getElementById('footer-wa-link').href = baseWaUrl;
+        document.getElementById('footer-wa-link').textContent = CATALOG_CONFIG.displayPhone;
+        document.getElementById('floating-wa-link').href = baseWaUrl;
+        if (CATALOG_CONFIG.logoImage !== './logo.png') {
+          document.getElementById('brand-logo-img').src = CATALOG_CONFIG.logoImage;
+          document.getElementById('hero-logo-img').src = CATALOG_CONFIG.logoImage;
+        }
+        document.getElementById('hero-banner-img').src = CATALOG_CONFIG.heroImage;
+      }
+
+      // Build WhatsApp URL using the exact requested format
+      function buildWhatsAppMessage(productTitle, locationChoice, note) {
+        let message = `Hi Zera's Hill! I want to order ${productTitle}`;
+        if (locationChoice) {
+          message += ` (${locationChoice})`;
+        }
+        if (note && note.trim()) {
+          message += ` - Note: ${note.trim()}`;
+        }
+        return message;
+      }
+
+      function buildWhatsAppUrl(message) {
+        return `https://wa.me/${CATALOG_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      }
+
+      // Minimalist gold line icon by category for fallback state
+      function getCategoryFallbackMark(category) {
+        switch (category) {
+          case 'Grill & Café':
+            return 'Flame-Grilled Kitchen';
+          case 'Car Wash':
+            return 'Executive Detailing';
+          case 'Scents':
+            return 'Signature Fragrance';
+          case 'Social Events':
+            return 'Highbury Lounge Events';
+          default:
+            return "Zera's Hill Hub";
+        }
+      }
+
+      // Render filtered product cards
+      function renderCatalog() {
+        const normalizedQuery = searchQuery.trim().toLowerCase();
+
+        const filtered = CATALOG_CONFIG.products.filter((item) => {
+          const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
+          const matchesQuery =
+            !normalizedQuery ||
+            item.title.toLowerCase().includes(normalizedQuery) ||
+            item.description.toLowerCase().includes(normalizedQuery) ||
+            item.category.toLowerCase().includes(normalizedQuery) ||
+            item.tag.toLowerCase().includes(normalizedQuery);
+          return matchesCategory && matchesQuery;
+        });
+
+        catalogHeading.textContent =
+          activeCategory === 'All' ? 'Curated Experiences & Menu' : activeCategory;
+        catalogCount.textContent =
+          filtered.length === 1 ? '1 Offering' : `${filtered.length} Offerings`;
+
+        if (filtered.length === 0) {
+          catalogGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        catalogGrid.innerHTML = filtered
+          .map((item, idx) => {
+            const directMessage = buildWhatsAppMessage(item.title, '', '');
+            const directWaUrl = buildWhatsAppUrl(directMessage);
+            const fallbackSubtitle = getCategoryFallbackMark(item.category);
+
+            return `
+              <article
+                class="animate-card-in group bg-white rounded-2xl border border-[#C9A227]/30 shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col"
+                style="animation-delay: ${Math.min(idx * 45, 220)}ms"
+              >
+                <!-- Product Image with Sleek Navy + Gold Fallback -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden luxury-fallback-bg border-b border-[#C9A227]/25">
+                  <div class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center border-[6px] border-[#0A1931]">
+                    <div class="w-full h-full rounded-xl border border-[#D4AF37]/45 flex flex-col items-center justify-center px-4">
+                      <span class="font-heading font-extrabold text-sm tracking-[0.22em] text-[#D4AF37] uppercase">
+                        ZH
+                      </span>
+                      <span class="mt-1.5 font-heading font-bold text-base text-white leading-snug">
+                        ${item.title}
+                      </span>
+                      <span class="mt-1 text-[11px] font-medium tracking-wider uppercase text-[#E5C65C]/80">
+                        ${fallbackSubtitle}
+                      </span>
+                    </div>
+                  </div>
+                  <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    class="relative z-10 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    onerror="this.style.display='none';"
+                  />
+                </div>
+
+                <!-- Card Content -->
+                <div class="p-5 flex-1 flex flex-col">
+                  <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                    <span class="font-semibold uppercase tracking-[0.1em] text-[#C9A227]">
+                      ${item.category}
+                    </span>
+                    <span class="font-semibold text-[#0A1931]/75 tabular-nums">
+                      ${item.price}
+                    </span>
+                  </div>
+
+                  <h3 class="font-heading font-bold text-lg text-[#0A1931] leading-snug">
+                    ${item.title}
+                  </h3>
+
+                  <p class="mt-2 text-sm text-[#0A1931]/75 leading-relaxed flex-1">
+                    ${item.description}
+                  </p>
+
+                  <div class="mt-4 pt-3.5 border-t border-[#0A1931]/10 flex flex-col gap-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="inline-block px-3 py-1 rounded-full bg-[#FBF6E6] border border-[#C9A227]/40 text-[11px] font-semibold text-[#0A1931] truncate">
+                        ${item.tag}
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        data-product-id="${item.id}"
+                        class="open-booking-btn flex-1 h-11 px-4 rounded-xl bg-gradient-to-r from-[#C9A227] to-[#D4AF37] hover:brightness-105 text-[#0A1931] font-heading font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                      >
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path
+                            d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.344-.313.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.656.188.328.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.625 1.609.328.156.516.125.703-.094.188-.219.813-.953 1.031-1.281.219-.328.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"
+                          />
+                        </svg>
+                        <span class="truncate">${item.buttonLabel}</span>
+                      </button>
+                      <a
+                        href="${directWaUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Quick WhatsApp message"
+                        aria-label="Quick ${item.buttonLabel} for ${item.title}"
+                        class="shrink-0 w-11 h-11 rounded-xl border border-[#C9A227]/50 hover:border-[#0A1931] bg-[#F5F5F5] hover:bg-[#0A1931] text-[#0A1931] hover:text-[#D4AF37] flex items-center justify-center transition-colors"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Switch active category tab
+      function setCategory(category, shouldScroll = false) {
+        activeCategory = category;
+
+        categoryTabs.forEach((tab) => {
+          const isMatch = tab.dataset.category === category;
+          if (isMatch) {
+            tab.className =
+              'category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#C9A227] text-[#0A1931] shadow-sm';
+          } else {
+            tab.className =
+              'category-tab whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 bg-[#12264A] text-white/90 border border-[#C9A227]/35 hover:border-[#D4AF37]';
+          }
+        });
+
+        renderCatalog();
+
+        if (shouldScroll) {
+          document.getElementById('catalog-section').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      }
+
+      // Booking / Order Modal logic
+      function updateModalWhatsAppLink() {
+        if (!selectedProduct) return;
+        const msg = buildWhatsAppMessage(
+          selectedProduct.title,
+          selectedLocation,
+          orderNoteInput.value
+        );
+        modalWaPreview.textContent = msg;
+        modalWaConfirmLink.href = buildWhatsAppUrl(msg);
+      }
+
+      function setModalLocation(locationName) {
+        selectedLocation = locationName;
+        locationOptionBtns.forEach((btn) => {
+          const isSelected = btn.dataset.location === locationName;
+          if (isSelected) {
+            btn.className =
+              'location-option-btn h-11 px-3 rounded-xl text-xs font-semibold border transition-all bg-[#0A1931] text-[#D4AF37] border-[#0A1931]';
+          } else {
+            btn.className =
+              'location-option-btn h-11 px-3 rounded-xl text-xs font-semibold border transition-all bg-white text-[#0A1931] border-[#0A1931]/20 hover:border-[#C9A227]';
+          }
+        });
+        updateModalWhatsAppLink();
+      }
+
+      function openBookingModal(productId) {
+        const product = CATALOG_CONFIG.products.find((p) => p.id === productId);
+        if (!product) return;
+
+        selectedProduct = product;
+        modalCategory.textContent = product.category;
+        modalTitle.textContent = product.title;
+        modalPrice.textContent = product.price;
+        modalConfirmLabel.textContent = product.buttonLabel;
+        orderNoteInput.value = '';
+
+        // Default preference based on category
+        if (product.category === 'Car Wash') {
+          setModalLocation('Car Wash Lounge');
+        } else {
+          setModalLocation('Patio Table');
+        }
+
+        orderModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeBookingModal() {
+        orderModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      // =========================================================
+      // EVENT LISTENERS
+      // =========================================================
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setCategory(tab.dataset.category);
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
+        renderCatalog();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderCatalog();
+        searchInput.focus();
+      });
+
+      resetFiltersBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        setCategory('All');
+      });
+
+      document.getElementById('hero-view-menu-btn').addEventListener('click', () => {
+        setCategory('Grill & Café', true);
+      });
+
+      document.getElementById('hero-book-wash-btn').addEventListener('click', () => {
+        setCategory('Car Wash', true);
+      });
+
+      catalogGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.open-booking-btn');
+        if (btn) {
+          openBookingModal(btn.dataset.productId);
+        }
+      });
+
+      locationOptionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setModalLocation(btn.dataset.location);
+        });
+      });
+
+      orderNoteInput.addEventListener('input', updateModalWhatsAppLink);
+      closeModalBtn.addEventListener('click', closeBookingModal);
+
+      orderModal.addEventListener('click', (e) => {
+        if (e.target === orderModal) {
+          closeBookingModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+          closeBookingModal();
+        }
+      });
+
+      // Initialize application
+      initConfigBindings();
+      renderCatalog();
+    </script>
+  </body>
+</html>
